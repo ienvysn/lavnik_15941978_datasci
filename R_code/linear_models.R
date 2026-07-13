@@ -190,3 +190,100 @@ par(mfrow = c(2, 2))
 plot(lm4)
 dev.off()
 
+
+# 8. Load broadband data and add to model_df
+
+
+broadband_clean = read_csv(
+  "~/Documents/lavnik_15941978_datasci/cleaned_data/broadband_clean.csv",
+  show_col_types = FALSE
+)
+
+broadband_district = broadband_clean %>%
+  group_by(district_name) %>%
+  summarise(avg_download = mean(avg_download, na.rm = TRUE), .groups = "drop")
+
+model_df = model_df %>%
+  inner_join(broadband_district, by = c("district" = "district_name"))
+
+glimpse(model_df)
+
+# 9. Linear Model 5 - House Price vs Download Speed
+
+lm5 = lm(avg_price ~ avg_download, data = model_df)
+summary(lm5)
+
+p6 = ggplot(model_df, aes(x = avg_download, y = avg_price)) +
+  geom_point(size = 3, color = "#4E79A7") +
+  geom_smooth(method = "lm", se = TRUE, color = "#E15759") +
+  geom_text(aes(label = district), vjust = -0.8, size = 3) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(
+    title = "House Price vs Average Download Speed",
+    subtitle = paste("R² =", round(summary(lm5)$r.squared, 3)),
+    x = "Average Download Speed (Mbit/s)",
+    y = "Average House Price (£)"
+  ) +
+  theme_minimal()
+
+print(p6)
+
+
+png("~/Documents/lavnik_15941978_datasci/graphs/lm5_diagnostics.png",
+    width = 1200, height = 800)
+par(mfrow = c(2, 2))
+plot(lm5)
+dev.off()
+
+
+# 10 Linear Model 6 - Drug Rate vs Download Speed
+
+
+lm6 = lm(drug_rate ~ avg_download, data = model_df)
+summary(lm6)
+
+p7 = ggplot(model_df, aes(x = avg_download, y = drug_rate)) +
+  geom_point(size = 3, color = "#4E79A7") +
+  geom_smooth(method = "lm", se = TRUE, color = "#E15759") +
+  geom_text(aes(label = district), vjust = -0.8, size = 3) +
+  labs(
+    title = "Drug Offence Rate vs Average Download Speed",
+    subtitle = paste("R² =", round(summary(lm6)$r.squared, 3)),
+    x = "Average Download Speed (Mbit/s)",
+    y = "Drug Offence Rate per 10,000"
+  ) +
+  theme_minimal()
+
+print(p7)
+
+png("~/Documents/lavnik_15941978_datasci/graphs/lm6_diagnostics.png",
+    width = 1200, height = 800)
+par(mfrow = c(2, 2))
+plot(lm6)
+dev.off()
+
+# 11. Linear Model 7 - Att8 vs Download Speed
+
+lm7 = lm(avg_att8 ~ avg_download, data = model_df)
+summary(lm7)
+
+p8 = ggplot(model_df, aes(x = avg_download, y = avg_att8)) +
+  geom_point(size = 3, color = "#4E79A7") +
+  geom_smooth(method = "lm", se = TRUE, color = "#E15759") +
+  geom_text(aes(label = district), vjust = -0.8, size = 3) +
+  labs(
+    title = "Attainment 8 Score vs Average Download Speed",
+    subtitle = paste("R² =", round(summary(lm7)$r.squared, 3)),
+    x = "Average Download Speed (Mbit/s)",
+    y = "Average Att8 Score"
+  ) +
+  theme_minimal()
+
+print(p8)
+
+
+png("~/Documents/lavnik_15941978_datasci/graphs/lm7_diagnostics.png",
+    width = 1200, height = 800)
+par(mfrow = c(2, 2))
+plot(lm7)
+dev.off()
