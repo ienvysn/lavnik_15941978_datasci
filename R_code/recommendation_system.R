@@ -1,35 +1,25 @@
 
 library(tidyverse)
-
-
-
 house_clean = read_csv(
   "~/Documents/lavnik_15941978_datasci/cleaned_data/house_prices_clean.csv",
   show_col_types = FALSE
 )
-
 crime_clean = read_csv(
   "~/Documents/lavnik_15941978_datasci/cleaned_data/crime_clean.csv",
   show_col_types = FALSE
 )
-
 schools_clean = read_csv(
   "~/Documents/lavnik_15941978_datasci/cleaned_data/schools_clean.csv",
   show_col_types = FALSE
 )
-
 population_clean = read_csv(
   "~/Documents/lavnik_15941978_datasci/cleaned_data/population_clean.csv",
   show_col_types = FALSE
 )
-
 broadband_clean = read_csv(
   "~/Documents/lavnik_15941978_datasci/cleaned_data/broadband_clean.csv",
   show_col_types = FALSE
 )
-
-
-# 1. Prepare district level metrics
 
 
 # Population per district

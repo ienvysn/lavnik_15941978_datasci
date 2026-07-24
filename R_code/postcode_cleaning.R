@@ -1,8 +1,4 @@
-# ============================================================
-# ST5014CEM Data Science Coursework
-# 02 - Postcode Lookup Cleaning (ONSPD)
-# Lavnik - 15941978
-# ============================================================
+
 
 library(tidyverse)
 

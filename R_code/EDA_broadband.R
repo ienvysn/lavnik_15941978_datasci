@@ -36,8 +36,7 @@ p1 = broadband_clean %>%
   theme(legend.position = "none")
 
 print(p1)
-ggsave("~/Documents/lavnik_15941978_datasci/graphs/broadband_boxplot_norfolk.png",
-       p1, width = 10, height = 6, dpi = 300)
+
 
 
 # 3. Boxplot of avg download speed - Suffolk
@@ -59,8 +58,7 @@ p2 = broadband_clean %>%
   theme(legend.position = "none")
 
 print(p2)
-ggsave("~/Documents/lavnik_15941978_datasci/graphs/broadband_boxplot_suffolk.png",
-       p2, width = 10, height = 6, dpi = 300)
+
 
 
 # 4. Stacked bar - avg vs max download speed - Norfolk
@@ -101,8 +99,7 @@ p3 = broadband_stacked %>%
   theme_minimal()
 
 print(p3)
-ggsave("~/Documents/lavnik_15941978_datasci/graphs/broadband_stacked_norfolk.png",
-       p3, width = 10, height = 6, dpi = 300)
+
 
 
 # 5. Stacked bar - avg vs max download speed - Suffolk
@@ -126,8 +123,7 @@ p4 = broadband_stacked %>%
   theme_minimal()
 
 print(p4)
-ggsave("~/Documents/lavnik_15941978_datasci/graphs/broadband_stacked_suffolk.png",
-       p4, width = 10, height = 6, dpi = 300)
+
 
 p5 = broadband_clean %>%
   filter(avg_download < 200) %>%  # Remove extreme outliers for clarity
@@ -151,5 +147,4 @@ p5 = broadband_clean %>%
   )
 
 print(p5)
-ggsave("~/Documents/lavnik_15941978_datasci/graphs/broadband_density.png",
-       p5, width = 10, height = 6, dpi = 300)
+

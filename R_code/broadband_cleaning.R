@@ -1,13 +1,10 @@
 
 library(tidyverse)
 
-
-# 1. Read broadband data
 broadband_raw = read_csv(
   "~/Downloads/DATA/Wifi/201805_fixed_pc_performance_r03.csv",
   show_col_types = FALSE
 )
-
 glimpse(broadband_raw)
 nrow(broadband_raw)
 
@@ -17,6 +14,17 @@ postcode_clean = read_csv(
 )
 
 broadband_clean = broadband_raw %>%
+  select(
+    postcode,
+    avg_download = `Average download speed (Mbit/s)`,
+    max_download = `Maximum download speed (Mbit/s)`,
+    avg_upload = `Average upload speed (Mbit/s)`,
+    max_upload = `Maximum upload speed (Mbit/s)`
+  ) %>%
+  mutate(postcode = gsub(" ", "", postcode)) %>%
+  filter(!is.na(avg_download), !is.na(max_download)) %>%
+  filter(avg_download < 750) %>%  # Remove outliers
+  inner_join(postcode_clean, by = "postcode")
   select(
     postcode,
     avg_download = `Average download speed (Mbit/s)`,

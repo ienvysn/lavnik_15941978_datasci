@@ -287,3 +287,4 @@ png("~/Documents/lavnik_15941978_datasci/graphs/lm7_diagnostics.png",
 par(mfrow = c(2, 2))
 plot(lm7)
 dev.off()
+

@@ -12,9 +12,6 @@ nor_2122 = read_ks4("~/Downloads/DATA/school/Nor/2021-2022/926_ks4final.csv", "N
 nor_2223 = read_ks4("~/Downloads/DATA/school/Nor/2022-2023/926_ks4final.csv", "Norfolk", "2022-2023")
 nor_2324 = read_ks4("~/Downloads/DATA/school/Nor/2023-2024/926_ks4final.csv", "Norfolk", "2023-2024")
 nor_2425 = read_ks4("~/Downloads/DATA/school/Nor/2024-2025/926_ks4final.csv", "Norfolk", "2024-2025")
-
-
-
 suf_2122 = read_ks4("~/Downloads/DATA/school/suf/2021-2022/935_ks4final.csv", "Suffolk", "2021-2022")
 suf_2223 = read_ks4("~/Downloads/DATA/school/suf/2022-2023/935_ks4final.csv", "Suffolk", "2022-2023")
 suf_2324 = read_ks4("~/Downloads/DATA/school/suf/2023-2024/935_ks4final.csv", "Suffolk", "2023-2024")
@@ -56,10 +53,6 @@ schools_clean = schools_raw %>%
 
   filter(!is.na(att8_score))
 
-
-# Join with postcode lookup to get district names
-
-
 postcode_clean = read_csv(
   "~/Documents/lavnik_15941978_datasci/cleaned_data/postcode_clean.csv",
   show_col_types = FALSE
@@ -72,9 +65,5 @@ schools_clean = schools_clean %>%
     by = "postcode"
   ) %>%
   filter(!is.na(district_name))
-
-
-
-
 write_csv(schools_clean, "~/Documents/lavnik_15941978_datasci/cleaned_data/schools_clean.csv")
 
